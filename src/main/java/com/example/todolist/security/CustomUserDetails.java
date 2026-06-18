@@ -3,9 +3,6 @@ package com.example.todolist.security;
 import java.util.Collection;
 import java.util.List;
 
-import javax.management.relation.Role;
-
-import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -18,7 +15,9 @@ import lombok.RequiredArgsConstructor;
 @Getter
 @RequiredArgsConstructor
 public class CustomUserDetails implements UserDetails {
+
   private final User user;
+
 
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -34,7 +33,7 @@ public class CustomUserDetails implements UserDetails {
     return user.getEmail();
   }
   @Override
-  public boolean isAccoutNonExpired() {
+  public boolean isAccountNonExpired() {
     return true;
   }
   @Override

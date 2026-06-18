@@ -8,11 +8,12 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
+import lombok.RequiredArgsConstructor;
+
 @Configuration
 @EnableWebSecurity
+@RequiredArgsConstructor
 public class SecurityConfig{
-
-  private final CustomOAuth2UserService customOAuth2UserService;
 
   @Bean
   public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -24,8 +25,9 @@ public class SecurityConfig{
       .authorizeHttpRequests(auth -> auth
         .requestMatchers(
           "/", 
-                      "login", 
-                      "signup", 
+                      "/login", 
+                      "/signup", 
+                      "/error",
                       "/users/new", 
                       "/css/**", 
                       "/js/**", 

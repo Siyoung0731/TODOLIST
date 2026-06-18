@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo Calendar</title>
+  <style>
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      max-width: 900px;
+    }
+
+    .day {
+      min-height: 110px;
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+
+    .day-number {
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .todo {
+      font-size: 14px;
+      margin-top: 4px;
+      padding: 4px;
+      background: #f3f3f3;
+    }
+
+    .completed {
+      text-decoration: line-through;
+      color: #777;
+    }
+
+    form {
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1 th:text="${year} + ' - ' + ${month} + ' Todo'">Todo Calendar</h1>
+
+  <form action="/logout" method="post">
+    <button type="submit">Logout</button>
+  </form>
+
+  <form action="/todos" method="get">
+    <input type="number" name="year" th:value="${year}">
+    <input type="number" name="month" th:value="${month}" min="1" max="12">
+    <button type="submit">Move</button>
+  </form>
+
+  <form action="/todos" method="post" th:object="${todoRequest}">
+    <input type="date" th:field="*{dueDate}">
+    <input type="text" th:field="*{title}" placeholder="Todo title">
+    <input type="text" th:field="*{content}" placeholder="Content">
+    <button type="submit">Add</button>
+  </form>
+
+  <div class="calendar">
+    <div class="day" th:each="day : ${calendarDays}">
+      <div class="day-number" th:text="${day.date.dayOfMonth}">1</div>
+
+      <div class="todo" th:each="todo : ${day.todos}">
+        <span th:classappend="${todo.completed} ? 'completed'" th:text="${todo.title}">
+          Todo
+        </span>
+
+        <form th:action="@{/todos/{id}/toggle(id=${todo.id})}" method="post">
+          <button type="submit">완료</button>
+        </form>
+
+        <form th:action="@{/todos/{id}/delete(id=${todo.id})}" method="post">
+          <button type="submit">삭제</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
